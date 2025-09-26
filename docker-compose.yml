@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # The React Client Service
+  client:
+    build:
+      context: ./client # Path to the Dockerfile
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80" # Map host port 3000 to container port 80 (nginx)
+    volumes:
+      - ./client/src:/app/src # Mount src for hot-reloading in dev
+
+  # The Node.js Server Service
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5000" # Map host port 5000 to container port 5001
+    volumes:
+      - ./server:/app # Mount entire server for hot-reloading in dev
+    environment:
+      - NODE_ENV=development
+      # We will add our secret API keys here
+      # - GOOGLE_API_KEY=${GOOGLE_API_KEY}
